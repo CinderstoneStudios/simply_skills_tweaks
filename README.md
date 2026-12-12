@@ -11,10 +11,11 @@ Supports Fabric on Minecraft 1.20.1. Requires [Simply Skills](https://modrinth.c
 ### In-depth customization of skills
 
 - Righteous Hammers customization:
-  - New formula that picks the highest damage from three different branches
+  - New formula that picks the highest damage from four different branches
     - **Physical:** attack damage times `physicalAttackMultiplier`, up to `physicalSoftCapThreshold`. Attack damage past the threshold only scales by `physicalExcessMultiplier`, so stacking attack damage stops paying off as much.
     - **Tank:** attack damage times `tankAttackMultiplier`, plus max health times `tankHealthMultiplier`, plus armor times `tankArmorMultiplier`. Holding a shield in the off-hand multiplies it by `shieldBonusMultiplier`. Modded shields count too, as do items in the `c:shields` tag.
-    - **Holy / Lightning:** attack damage times `holyLightningAttackMultiplier`, plus spell power times `holyLightningSpellMultiplier`, plus armor times `holyLightningArmorMultiplier`. Spell power is the higher of your Healing and Lightning spell power.
+    - **Holy:** Healing spell power times `holySpellMultiplier`, plus armor times `holyArmorMultiplier`.
+    - **Lightning:** attack damage times `lightningAttackMultiplier`, plus Lightning spell power times `lightningSpellMultiplier`. With the default values and 120 attack damage or more, Lightning wins once your Lightning spell power goes past 150.
   - Formula can be toggled on/off
   - Easy debug logging that can be toggled in-game
 

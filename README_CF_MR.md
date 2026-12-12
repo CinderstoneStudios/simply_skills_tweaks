@@ -4,10 +4,11 @@
 
 ## Features
 
-- **Righteous Hammers:** a new formula picks the highest damage from three branches:
+- **Righteous Hammers:** a new formula picks the highest damage from four branches:
   - **Physical** (favors melee builds), with a soft cap so stacking attack damage stops paying off as much
   - **Tank** (favors tank builds), from max health and armor, with a bonus for holding a shield in the off-hand
-  - **Holy / Lightning** (favors paladin / lightning builds), from the higher of your Healing and Lightning spell power
+  - **Holy** (favors paladin / priest builds), from your Healing spell power and armor
+  - **Lightning** (favors valkyrie builds), from your Lightning spell power and some of your attack damage
 - The formula can be toggled on/off, and every multiplier can be tweaked
 - Debug logging that shows each player's stats and which branch won
 

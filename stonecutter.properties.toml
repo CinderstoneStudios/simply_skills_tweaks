@@ -13,7 +13,8 @@ loomx.loom_version = "1.18-SNAPSHOT"
 
 deps.jupiter = "6.1.3"
 
-deps.slib = "4.1.0.4"
+deps.slib = "4.1.0"
+deps.jankson = "1.2.3"
 
 publish.modrinth_id = "CDTwtpeD"
 publish.curseforge_id = "1731459"

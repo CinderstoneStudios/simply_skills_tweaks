@@ -5,6 +5,7 @@ val loader = sc.current.project.substringAfter('-')
 val minecraft = sc.current.version
 val slibVersion = sc.properties.get<String>("deps.slib")
 val yacl = "dev.isxander:yet-another-config-lib:${sc.properties.get<String>("deps.yacl")}-$loader"
+val jankson = "blue.endless:jankson:${sc.properties.get<String>("deps.jankson")}"
 val slibLocal = flag("slibLocal")
 val withYacl = !flag("noYacl")
 
@@ -18,10 +19,6 @@ val loaderConfigurations = mapOf(
 
 val devMods: Map<String, () -> String> = mapOf(
     "fabric" to { "com.terraformersmc:modmenu:${sc.properties.get<String>("deps.modmenu")}" },
-)
-
-val slibTestLibraries: Map<String, () -> String> = mapOf(
-    "forge" to { "blue.endless:jankson:${sc.properties.get<String>("deps.jankson")}" },
 )
 
 val mixinExtrasAnnotations: Map<String, () -> String> = mapOf(
@@ -69,7 +66,7 @@ dependencies {
         devMods[loader]?.let { add(loaderConfiguration.runtimeOnly, it()) { isTransitive = false } }
     }
 
-    slibTestLibraries[loader]?.let { add("testRuntimeOnly", it()) }
+    add("testRuntimeOnly", jankson)
     mixinExtrasAnnotations[loader]?.let {
         add("compileOnly", it())
         add("annotationProcessor", it())

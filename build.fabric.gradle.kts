@@ -1,10 +1,16 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
 plugins {
     id("dev.kikugie.loom-back-compat")
     id("mod-conventions")
     id("mod-publishing")
     id("slib")
+    id("dev-mods")
     id("simplyskills")
 }
+
+val mixinConfigs = mixinConfigs(property("mod.id") as String, "fabric")
 
 dependencies {
     minecraft("com.mojang:minecraft:${sc.current.version}")
@@ -36,6 +42,15 @@ publishMods {
 }
 
 tasks {
+    processResources {
+        val fabricModJson = destinationDir.resolve("fabric.mod.json")
+        val declaredMixins = mixinConfigs
+        doLast {
+            val metadata = JsonSlurper().parse(fabricModJson) as Map<*, *>
+            fabricModJson.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(metadata + ("mixins" to declaredMixins))))
+        }
+    }
+
     named<Copy>("buildAndCollect") {
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
     }

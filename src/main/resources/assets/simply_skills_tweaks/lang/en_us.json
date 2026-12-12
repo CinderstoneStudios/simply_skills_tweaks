@@ -14,16 +14,16 @@
   "simply_skills_tweaks.group.tank.desc": "Scaling for §6Tank§f builds based on §cMax Health§f, §7Armor§f, and §eShields§f.",
 
   "simply_skills_tweaks.group.holy": "Holy Scaling",
-  "simply_skills_tweaks.group.holy.desc": "Scaling for §6Holy§f builds based on §6Healing§f Spell Power and §7Armor§f.",
+  "simply_skills_tweaks.group.holy.desc": "Scaling for \u00a76Holy\u00a7f builds based on \u00a76Healing\u00a7f Spell Power and \u00a77Armor\u00a7f.",
 
   "simply_skills_tweaks.group.lightning": "Lightning Scaling",
-  "simply_skills_tweaks.group.lightning.desc": "Scaling for §eLightning§f builds based on §eLightning§f Spell Power and Attack Damage.",
+  "simply_skills_tweaks.group.lightning.desc": "Scaling for \u00a7eLightning\u00a7f builds based on \u00a7eLightning\u00a7f Spell Power and Attack Damage.",
 
   "simply_skills_tweaks.option.toggle_new_hammer_formula": "Enable New Formula",
   "simply_skills_tweaks.option.toggle_new_hammer_formula.desc": "Toggles the new formula for Righteous Hammers. If disabled, reverts to vanilla SimplySkills scaling.",
 
   "simply_skills_tweaks.option.toggle_new_hammer_projectile": "Enable Branch Projectiles",
-  "simply_skills_tweaks.option.toggle_new_hammer_projectile.desc": "Casts a Righteous Hammers projectile that matches the winning branch: §6Physical§f (also for §6Tank§f), §6Holy§f or §eLightning§f. If disabled, the original SimplySkills projectile is cast.",
+  "simply_skills_tweaks.option.toggle_new_hammer_projectile.desc": "Casts a Righteous Hammers projectile that matches the winning branch: \u00a76Physical\u00a7f (also for \u00a76Tank\u00a7f), \u00a76Holy\u00a7f or \u00a7eLightning\u00a7f. Needs the new formula. If either is disabled, the original SimplySkills projectile is cast.",
 
   "simply_skills_tweaks.option.debug_logging": "Enable Debug Logging",
   "simply_skills_tweaks.option.debug_logging.desc": "Logs detailed damage calculations to the console for each player.",
@@ -50,14 +50,14 @@
   "simply_skills_tweaks.option.shield_bonus_multiplier.desc": "Damage multiplier when holding a §eShield§f in the off-hand.",
 
   "simply_skills_tweaks.option.holy_spell_multiplier": "Holy Spell Power Multiplier",
-  "simply_skills_tweaks.option.holy_spell_multiplier.desc": "Multiplier for §6Healing§f Spell Power.",
+  "simply_skills_tweaks.option.holy_spell_multiplier.desc": "Multiplier for \u00a76Healing\u00a7f Spell Power.",
 
   "simply_skills_tweaks.option.holy_armor_multiplier": "Holy Armor Multiplier",
-  "simply_skills_tweaks.option.holy_armor_multiplier.desc": "§7Armor§f multiplier for §6Holy§f builds.",
+  "simply_skills_tweaks.option.holy_armor_multiplier.desc": "\u00a77Armor\u00a7f multiplier for \u00a76Holy\u00a7f builds.",
 
   "simply_skills_tweaks.option.lightning_attack_multiplier": "Lightning Attack Multiplier",
-  "simply_skills_tweaks.option.lightning_attack_multiplier.desc": "Attack damage multiplier for §eLightning§f builds. Keep it at or below the Physical Excess Multiplier: above the soft-cap, the winning branch then depends only on §eLightning§f Spell Power.",
+  "simply_skills_tweaks.option.lightning_attack_multiplier.desc": "Attack damage multiplier for \u00a7eLightning\u00a7f builds. Equal to the Physical Excess Multiplier, \u00a7eLightning\u00a7f beats Physical above the soft-cap at a fixed \u00a7eLightning\u00a7f Spell Power. Higher values let attack damage alone win the \u00a7eLightning\u00a7f branch.",
 
   "simply_skills_tweaks.option.lightning_spell_multiplier": "Lightning Spell Power Multiplier",
-  "simply_skills_tweaks.option.lightning_spell_multiplier.desc": "Multiplier for §eLightning§f Spell Power."
+  "simply_skills_tweaks.option.lightning_spell_multiplier.desc": "Multiplier for \u00a7eLightning\u00a7f Spell Power."
 }

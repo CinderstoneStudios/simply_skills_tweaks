@@ -43,6 +43,17 @@ class HammerProjectileTest {
     }
 
     @Test
+    void theOriginalSpellIsKeptWithoutReadingStatsWhenTheFormulaIsOff() {
+        config.toggleNewHammerFormula = false;
+
+        String spell = HammerProjectile.choose(config, () -> {
+            throw new AssertionError("stats were read with the formula toggle off");
+        }, ORIGINAL);
+
+        assertEquals(ORIGINAL, spell);
+    }
+
+    @Test
     void theWinningBranchPicksTheSpellWhenTheToggleIsOn() {
         assertEquals(LIGHTNING, HammerProjectile.choose(config, () -> new CombatStats(2, 20, 10, 0, 50, false), ORIGINAL));
         assertEquals(HOLY, HammerProjectile.choose(config, () -> new CombatStats(2, 20, 10, 50, 0, false), ORIGINAL));

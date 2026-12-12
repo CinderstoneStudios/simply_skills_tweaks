@@ -42,7 +42,8 @@ public class SimplySkillsTweaksConfig {
 
     @Comment("""
             Casts a Righteous Hammers projectile that matches the winning branch: Physical (also for Tank), Holy or Lightning
-            If disabled, the original Simply Skills projectile is cast""")
+            Needs toggleNewHammerFormula. If either is disabled, the original Simply Skills projectile is cast""")
+    @EnabledIf("toggleNewHammerFormula")
     public boolean toggleNewHammerProjectile = true;
 
     @Comment("Enables debug logging")
@@ -100,7 +101,8 @@ public class SimplySkillsTweaksConfig {
     @Title("lightning")
     @Comment("""
             Attack damage multiplier for Lightning builds (Default: 0.15)
-            Keep it at or below physicalExcessMultiplier: above the soft-cap, the winning branch then depends only on Lightning spell power""")
+            Equal to physicalExcessMultiplier, Lightning beats Physical above the soft-cap at a fixed Lightning spell power (150 with the defaults)
+            Lower values need more Lightning spell power as attack damage grows. Higher values let attack damage alone win the Lightning branch, which then casts a lightning projectile with little Lightning spell power behind it""")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 0.0f, max = 1.0f, step = 0.05f)
     public float lightningAttackMultiplier = 0.15f;

@@ -27,7 +27,7 @@ public final class HammerProjectile {
     }
 
     public static String choose(SimplySkillsTweaksConfig config, Supplier<CombatStats> stats, String originalSpellId) {
-        if (!config.toggleNewHammerProjectile) return originalSpellId;
+        if (!config.toggleNewHammerFormula || !config.toggleNewHammerProjectile) return originalSpellId;
         return spellIdFor(RighteousHammersFormula.calculate(config, stats.get()).winner());
     }
 

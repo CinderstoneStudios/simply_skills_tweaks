@@ -40,6 +40,11 @@ public class SimplySkillsTweaksConfig {
             """)
     public boolean toggleNewHammerFormula = true;
 
+    @Comment("""
+            Casts a Righteous Hammers projectile that matches the winning branch: Physical (also for Tank), Holy or Lightning
+            If disabled, the original Simply Skills projectile is cast""")
+    public boolean toggleNewHammerProjectile = true;
+
     @Comment("Enables debug logging")
     public boolean debugLogging = false;
 

@@ -22,6 +22,9 @@
   "simply_skills_tweaks.option.toggle_new_hammer_formula": "Enable New Formula",
   "simply_skills_tweaks.option.toggle_new_hammer_formula.desc": "Toggles the new formula for Righteous Hammers. If disabled, reverts to vanilla SimplySkills scaling.",
 
+  "simply_skills_tweaks.option.toggle_new_hammer_projectile": "Enable Branch Projectiles",
+  "simply_skills_tweaks.option.toggle_new_hammer_projectile.desc": "Casts a Righteous Hammers projectile that matches the winning branch: §6Physical§f (also for §6Tank§f), §6Holy§f or §eLightning§f. If disabled, the original SimplySkills projectile is cast.",
+
   "simply_skills_tweaks.option.debug_logging": "Enable Debug Logging",
   "simply_skills_tweaks.option.debug_logging.desc": "Logs detailed damage calculations to the console for each player.",
 

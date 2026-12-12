@@ -17,6 +17,7 @@ Supports Fabric on Minecraft 1.20.1. Requires [Simply Skills](https://modrinth.c
     - **Holy:** Healing spell power times `holySpellMultiplier`, plus armor times `holyArmorMultiplier`.
     - **Lightning:** attack damage times `lightningAttackMultiplier`, plus Lightning spell power times `lightningSpellMultiplier`. With the default values and 120 attack damage or more, Lightning wins once your Lightning spell power goes past 150.
   - Formula can be toggled on/off
+  - The hammer projectile matches the winning branch: physical damage scaling with attack damage (also for Tank), holy damage with Healing spell power, or lightning damage with Lightning spell power. It still hits once per hammer, and `toggleNewHammerProjectile` turns it off to cast Simply Skills' projectile instead. A datapack can override `simply_skills_tweaks:spells/righteous_hammer_physical`, `righteous_hammer_holy` and `righteous_hammer_lightning`
   - Easy debug logging that can be toggled in-game
 
 And more to come!
@@ -41,7 +42,7 @@ If going the first route, publish S-Lib first with `./gradlew publishToMavenLoca
 ./gradlew :1.20.1-fabric:runClient
 ```
 
-- Runs happen in `run/1.20.1-fabric` and include Simply Skills with its dependencies, S-Lib, YACL and Mod Menu. `-PnoYacl` leaves out YACL and Mod Menu.
+- Runs happen in `run/1.20.1-fabric` and include Simply Skills with its dependencies, S-Lib, YACL, and Mod Menu. `-PnoYacl` leaves out YACL and Mod Menu.
 
 ## License
 

@@ -4,11 +4,12 @@ import com.cinderstonestudios.simplyskillstweaks.config.SimplySkillsTweaksConfig
 
 /**
  * Class responsible for calculating the balanced damage scaling for the Righteous Hammers ability.
- * Supports three distinct archetypes via mutual exclusivity (max):
+ * Supports four distinct archetypes via mutual exclusivity (max):
  * <ul>
  *  <li>Physical DPS (Warrior / Rogue, with soft-capped scaling)</li>
  *  <li>Tank (Pure Shield Tank / Blood Death Knight)</li>
- *  <li>Holy / Lightning Hybrid (Paladin / Valkyrie)</li>
+ *  <li>Holy (Paladin / Priest)</li>
+ *  <li>Lightning (Valkyrie)</li>
  * </ul>
  */
 public final class RighteousHammersFormula {
@@ -16,7 +17,7 @@ public final class RighteousHammersFormula {
     }
 
     public static HammerBranchDamage calculate(SimplySkillsTweaksConfig config, CombatStats stats) {
-        return new HammerBranchDamage(physical(config, stats), tank(config, stats), holyLightning(config, stats));
+        return new HammerBranchDamage(physical(config, stats), tank(config, stats), holy(config, stats), lightning(config, stats));
     }
 
     private static float physical(SimplySkillsTweaksConfig config, CombatStats stats) {
@@ -33,9 +34,13 @@ public final class RighteousHammersFormula {
         return stats.holdingShield() ? base * config.shieldBonusMultiplier : base;
     }
 
-    private static float holyLightning(SimplySkillsTweaksConfig config, CombatStats stats) {
-        return (stats.attackDamage() * config.holyLightningAttackMultiplier)
-                + (stats.spellPower() * config.holyLightningSpellMultiplier)
-                + (stats.armor() * config.holyLightningArmorMultiplier);
+    private static float holy(SimplySkillsTweaksConfig config, CombatStats stats) {
+        return (stats.healingPower() * config.holySpellMultiplier)
+                + (stats.armor() * config.holyArmorMultiplier);
+    }
+
+    private static float lightning(SimplySkillsTweaksConfig config, CombatStats stats) {
+        return (stats.attackDamage() * config.lightningAttackMultiplier)
+                + (stats.lightningPower() * config.lightningSpellMultiplier);
     }
 }

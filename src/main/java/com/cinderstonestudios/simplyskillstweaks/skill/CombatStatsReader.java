@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.spell_power.api.SpellPower;
+import net.spell_power.api.SpellSchool;
 import net.spell_power.api.SpellSchools;
 
 public final class CombatStatsReader {
@@ -17,21 +18,21 @@ public final class CombatStatsReader {
                 (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE),
                 (float) player.getAttributeValue(Attributes.MAX_HEALTH),
                 (float) player.getAttributeValue(Attributes.ARMOR),
-                highestHolyLightningPower(player),
+                spellPower(player, SpellSchools.HEALING),
+                spellPower(player, SpellSchools.LIGHTNING),
                 isHoldingShield(player)
         );
     }
 
     /**
-     * Retrieves the higher non-crit Spell Power value between the Healing and Lightning spell schools.
+     * Retrieves the non-crit Spell Power value of the given spell school.
      *
      * @param player The caster server player.
-     * @return The maximum Spell Power value.
+     * @param school The spell school to read.
+     * @return The Spell Power value.
      */
-    private static float highestHolyLightningPower(ServerPlayer player) {
-        float healingPower = (float) SpellPower.getSpellPower(SpellSchools.HEALING, player).baseValue();
-        float lightningPower = (float) SpellPower.getSpellPower(SpellSchools.LIGHTNING, player).baseValue();
-        return Math.max(healingPower, lightningPower);
+    private static float spellPower(ServerPlayer player, SpellSchool school) {
+        return (float) SpellPower.getSpellPower(school, player).baseValue();
     }
 
     /**

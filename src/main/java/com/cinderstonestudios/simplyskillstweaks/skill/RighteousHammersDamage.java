@@ -6,6 +6,8 @@ import com.cinderstonestudios.simplyskillstweaks.config.SimplySkillsTweaksConfig
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.sweenus.simplyskills.registry.EffectRegistry;
 
 public final class RighteousHammersDamage {
     private static final HammerDebugLog DEBUG_LOG = new HammerDebugLog(SimplySkillsTweaks.LOGGER::info, System::currentTimeMillis);
@@ -31,7 +33,13 @@ public final class RighteousHammersDamage {
 
         CombatStats stats = CombatStatsReader.read(player);
         HammerBranchDamage damage = RighteousHammersFormula.calculate(config, stats);
-        if (config.debugLogging) DEBUG_LOG.log(player.getUUID(), player.getName().getString(), stats, damage);
+        if (config.debugLogging) DEBUG_LOG.log(player.getUUID(), player.getName().getString(), hammersLevel(player), stats, damage);
         return damage.amount();
+    }
+
+    private static int hammersLevel(ServerPlayer player) {
+        MobEffectInstance hammers = player.getEffect(EffectRegistry.RIGHTEOUSHAMMERS);
+        if (hammers == null) return 0;
+        return hammers.getAmplifier() + 1;
     }
 }

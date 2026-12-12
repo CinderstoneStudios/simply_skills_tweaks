@@ -19,23 +19,23 @@ public final class HammerDebugLog {
         this.clockMillis = clockMillis;
     }
 
-    public void log(UUID playerId, String playerName, CombatStats stats, HammerBranchDamage damage) {
+    public void log(UUID playerId, String playerName, int level, CombatStats stats, HammerBranchDamage damage) {
         long now = clockMillis.getAsLong();
         Long lastLog = lastLogTimes.get(playerId);
         if (lastLog != null && now - lastLog < INTERVAL_MS) return;
 
         lastLogTimes.put(playerId, now);
-        output.accept(describe(playerName, stats, damage));
+        output.accept(describe(playerName, level, stats, damage));
     }
 
     public void forget(UUID playerId) {
         lastLogTimes.remove(playerId);
     }
 
-    private static String describe(String playerName, CombatStats stats, HammerBranchDamage damage) {
+    private static String describe(String playerName, int level, CombatStats stats, HammerBranchDamage damage) {
         return String.format(Locale.ROOT,
-                "Player: %s | AD: %.1f, HP: %.1f, Arm: %.1f, Shield: %s, SpellPwr: %.1f | Physical: %.2f, Tank: %.2f, Holy/Lightning: %.2f -> Winner: %s (Dealt: %.2f)",
-                playerName, stats.attackDamage(), stats.maxHealth(), stats.armor(), stats.holdingShield(), stats.spellPower(),
-                damage.physical(), damage.tank(), damage.holyLightning(), damage.winner().label(), damage.amount());
+                "Player: %s | Level: %d | AD: %.1f, HP: %.1f, Arm: %.1f, Shield: %s, HolyPwr: %.1f, LightningPwr: %.1f | Physical: %.2f, Tank: %.2f, Holy: %.2f, Lightning: %.2f -> Winner: %s (Dealt: %.2f)",
+                playerName, level, stats.attackDamage(), stats.maxHealth(), stats.armor(), stats.holdingShield(), stats.healingPower(), stats.lightningPower(),
+                damage.physical(), damage.tank(), damage.holy(), damage.lightning(), damage.winner().label(), damage.amount());
     }
 }

@@ -1,6 +1,6 @@
 package com.cinderstonestudios.simplyskillstweaks.skill;
 
-public record HammerBranchDamage(float physical, float tank, float holyLightning) {
+public record HammerBranchDamage(float physical, float tank, float holy, float lightning) {
     public HammerBranch winner() {
         HammerBranch winner = HammerBranch.PHYSICAL;
         for (HammerBranch branch : HammerBranch.values())
@@ -16,7 +16,8 @@ public record HammerBranchDamage(float physical, float tank, float holyLightning
         return switch (branch) {
             case PHYSICAL -> physical;
             case TANK -> tank;
-            case HOLY_LIGHTNING -> holyLightning;
+            case HOLY -> holy;
+            case LIGHTNING -> lightning;
         };
     }
 }

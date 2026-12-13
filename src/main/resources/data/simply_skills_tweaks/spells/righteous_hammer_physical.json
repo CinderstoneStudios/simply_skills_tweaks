@@ -35,18 +35,27 @@
           "client_data": {
             "travel_particles": [
               {
-                "particle_id": "spell_engine:holy_spark",
+                "particle_id": "minecraft:crit",
                 "shape": "CIRCLE",
                 "rotation": "LOOK",
                 "origin": "CENTER",
                 "count": 2.0,
                 "min_speed": 0.05,
                 "max_speed": 0.1
+              },
+              {
+                "particle_id": "minecraft:cloud",
+                "shape": "CIRCLE",
+                "rotation": "LOOK",
+                "origin": "CENTER",
+                "count": 1.0,
+                "min_speed": 0.0,
+                "max_speed": 0.05
               }
             ],
             "model": {
               "model_id": "simplyskills:projectile/righteous_hammers",
-              "render": "GLOW",
+              "light_emission": "NONE",
               "scale": 1
             }
           }
@@ -54,7 +63,7 @@
       }
     },
     "sound": {
-      "id": "simplyskills:spell_radiant_cast",
+      "id": "simplyskills:spell_slash",
       "volume": 0.1,
       "pitch": 1.2
     }
@@ -65,22 +74,30 @@
         "type": "DAMAGE",
         "damage": {
           "knockback": 0.6,
-          "spell_power_coefficient": 0.55
+          "spell_power_coefficient": 0.45
         }
       },
       "particles": [
         {
-          "particle_id": "spell_engine:holy_hit",
+          "particle_id": "minecraft:crit",
           "shape": "SPHERE",
           "origin": "CENTER",
-          "count": 40,
-          "min_speed": 0.2,
-          "max_speed": 0.7
+          "count": 15,
+          "min_speed": 0.3,
+          "max_speed": 0.8
+        },
+        {
+          "particle_id": "minecraft:poof",
+          "shape": "SPHERE",
+          "origin": "CENTER",
+          "count": 4,
+          "min_speed": 0.05,
+          "max_speed": 0.15
         }
       ],
       "sound": {
         "id": "simplyskills:hit_03",
-        "volume": 0.5,
+        "volume": 0.3,
         "pitch": 0.9
       }
     }

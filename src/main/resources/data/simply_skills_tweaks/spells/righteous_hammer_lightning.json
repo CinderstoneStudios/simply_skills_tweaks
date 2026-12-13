@@ -35,18 +35,25 @@
           "client_data": {
             "travel_particles": [
               {
-                "particle_id": "spell_engine:holy_spark",
-                "shape": "CIRCLE",
-                "rotation": "LOOK",
+                "particle_id": "spell_engine:electric_arc_a",
+                "shape": "SPHERE",
                 "origin": "CENTER",
-                "count": 2.0,
-                "min_speed": 0.05,
-                "max_speed": 0.1
+                "count": 1.0,
+                "min_speed": 0.01,
+                "max_speed": 0.05
+              },
+              {
+                "particle_id": "spell_engine:electric_arc_b",
+                "shape": "SPHERE",
+                "origin": "CENTER",
+                "count": 1.0,
+                "min_speed": 0.01,
+                "max_speed": 0.05
               }
             ],
             "model": {
               "model_id": "simplyskills:projectile/righteous_hammers",
-              "render": "GLOW",
+              "light_emission": "RADIATE",
               "scale": 1
             }
           }
@@ -54,9 +61,9 @@
       }
     },
     "sound": {
-      "id": "simplyskills:spell_radiant_cast",
+      "id": "simplyskills:spell_thunder_cast",
       "volume": 0.1,
-      "pitch": 1.2
+      "pitch": 1.5
     }
   },
   "impact": [
@@ -66,23 +73,49 @@
         "type": "DAMAGE",
         "damage": {
           "knockback": 0.6,
-          "spell_power_coefficient": 1.15
+          "spell_power_coefficient": 0.8
         }
       },
       "particles": [
         {
-          "particle_id": "spell_engine:holy_hit",
+          "particle_id": "spell_engine:holy_spark",
           "shape": "SPHERE",
           "origin": "CENTER",
-          "count": 40,
+          "count": 16,
           "min_speed": 0.2,
           "max_speed": 0.7
+        },
+        {
+          "particle_id": "spell_engine:electric_arc_a",
+          "shape": "SPHERE",
+          "origin": "CENTER",
+          "count": 4,
+          "min_speed": 0.01,
+          "max_speed": 0.05,
+          "extent": 1
+        },
+        {
+          "particle_id": "spell_engine:electric_arc_b",
+          "shape": "SPHERE",
+          "origin": "CENTER",
+          "count": 4,
+          "min_speed": 0.01,
+          "max_speed": 0.05,
+          "extent": 1
+        },
+        {
+          "particle_id": "minecraft:firework",
+          "shape": "SPHERE",
+          "origin": "CENTER",
+          "count": 6,
+          "min_speed": 0.05,
+          "max_speed": 0.2
         }
       ],
       "sound": {
-        "id": "simplyskills:hit_03",
-        "volume": 0.5,
-        "pitch": 0.9
+        "id": "simplyskills:soundeffect_35",
+        "volume": 0.35,
+        "pitch": 1.0
       }
     }
   ],

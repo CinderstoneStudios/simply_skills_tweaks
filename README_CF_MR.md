@@ -9,7 +9,7 @@
   - **Tank** (favors tank builds), from max health and armor, with a bonus for holding a shield in the off-hand
   - **Holy** (favors paladin / priest builds), from your Healing spell power and armor
   - **Lightning** (favors valkyrie builds), from your Lightning spell power and some of your attack damage
-- The hammer projectile matches the winning branch: physical (also for Tank), holy or lightning damage, one hit per hammer like before
+- The hammer projectile matches the winning branch: physical (also for Tank), holy or lightning damage, one hit per hammer like before, each with its own particles and sounds
 - The formula and the projectile can be toggled on/off, and every multiplier can be tweaked
 - Debug logging that shows each player's stats and which branch won
 

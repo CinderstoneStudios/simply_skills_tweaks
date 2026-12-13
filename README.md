@@ -17,7 +17,7 @@ Supports Fabric on Minecraft 1.20.1. Requires [Simply Skills](https://modrinth.c
     - **Holy:** Healing spell power times `holySpellMultiplier`, plus armor times `holyArmorMultiplier`.
     - **Lightning:** attack damage times `lightningAttackMultiplier`, plus Lightning spell power times `lightningSpellMultiplier`. With the default values and 120 attack damage or more, Lightning beats Physical once your Lightning spell power goes past 150.
   - Formula can be toggled on/off
-  - The hammer projectile matches the winning branch: physical damage scaling with attack damage (also for Tank), holy damage with Healing spell power, or lightning damage with Lightning spell power. It still hits once per hammer. Turning off `toggleNewHammerProjectile`, or the formula, casts Simply Skills' projectile instead. A datapack can override `simply_skills_tweaks:spells/righteous_hammer_physical`, `righteous_hammer_holy` and `righteous_hammer_lightning`; Spell Engine reads spells when the server starts, so restart it after changing them
+  - The hammer projectile matches the winning branch: physical damage scaling with attack damage (also for Tank), holy damage with Healing spell power, or lightning damage with Lightning spell power. It still hits once per hammer, and each branch has its own particles and sounds. Turning off `toggleNewHammerProjectile`, or the formula, casts Simply Skills' projectile instead. A datapack can override `simply_skills_tweaks:spells/righteous_hammer_physical`, `righteous_hammer_holy` and `righteous_hammer_lightning`; Spell Engine reads spells when the server starts, so restart it after changing them
   - Easy debug logging that can be toggled in-game
 
 And more to come!

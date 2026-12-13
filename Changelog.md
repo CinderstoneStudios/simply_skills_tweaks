@@ -9,10 +9,11 @@
 - Righteous Hammers changes:
   - The Holy / Lightning branch is split in two: Holy scales with Healing spell power and armor, Lightning with Lightning spell power and some attack damage
   - The `holyLightning*` options are replaced by `holySpellMultiplier`, `holyArmorMultiplier`, `lightningAttackMultiplier` and `lightningSpellMultiplier`
-  - New defaults: `physicalAttackMultiplier` 0.40, `physicalExcessMultiplier` 0.15 and `tankHealthMultiplier` 0.016.
+  - New defaults for all branches
   - `tankHealthMultiplier` now moves in steps of 0.001
   - The hammer projectile now matches the winning branch: physical (also for Tank), holy or lightning damage, one hit per hammer like before
     - `toggleNewHammerProjectile` turns it off to cast Simply Skills' projectile instead, and a datapack can override `simply_skills_tweaks:spells/righteous_hammer_*`
+    - Each branch's spell has different sound and particle effects
 - Config screen changes:
   - The branch options are grayed out while the new formula is off
   - The translation keys of the options are now in snake_case (e.g. `simply_skills_tweaks.option.toggle_new_hammer_formula`), so resource packs that translate the mod need updating

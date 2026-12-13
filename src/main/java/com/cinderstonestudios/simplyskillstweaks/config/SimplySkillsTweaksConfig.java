@@ -72,31 +72,31 @@ public class SimplySkillsTweaksConfig {
     @RangeFloat(min = 0.0f, max = 1.0f, step = 0.01f)
     public float tankAttackMultiplier = 0.05f;
 
-    @Comment("Max Health multiplier for tanks (Default: 0.016)")
+    @Comment("Max Health multiplier for tanks (Default: 0.006)")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 0.0f, max = 0.10f, step = 0.001f)
-    public float tankHealthMultiplier = 0.016f;
+    public float tankHealthMultiplier = 0.006f;
 
     @Comment("Armor multiplier for tanks (Default: 0.30)")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 0.0f, max = 2.0f, step = 0.05f)
     public float tankArmorMultiplier = 0.30f;
 
-    @Comment("Bonus damage multiplier when holding a Shield in off-hand (Default: 1.35 = +35%)")
+    @Comment("Bonus damage multiplier when holding a Shield in off-hand (Default: 1.25 = +25%)")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 1.0f, max = 3.0f, step = 0.05f)
-    public float shieldBonusMultiplier = 1.35f;
+    public float shieldBonusMultiplier = 1.25f;
 
     @Title("holy")
-    @Comment("Healing spell power multiplier for Holy builds (Default: 0.60)")
+    @Comment("Healing spell power multiplier for Holy builds (Default: 0.95)")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 0.0f, max = 3.0f, step = 0.05f)
-    public float holySpellMultiplier = 0.60f;
+    public float holySpellMultiplier = 0.95f;
 
-    @Comment("Armor multiplier for Holy builds (Default: 0.20)")
+    @Comment("Armor multiplier for Holy builds (Default: 0.25)")
     @EnabledIf("toggleNewHammerFormula")
     @RangeFloat(min = 0.0f, max = 2.0f, step = 0.05f)
-    public float holyArmorMultiplier = 0.20f;
+    public float holyArmorMultiplier = 0.25f;
 
     @Title("lightning")
     @Comment("""

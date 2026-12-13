@@ -23,7 +23,7 @@ class RighteousHammersFormulaTest {
         HammerBranchDamage damage = calculate(new CombatStats(2, 400, 30, 0, 0, false));
 
         assertEquals(HammerBranch.TANK, damage.winner());
-        assertEquals(15.5f, damage.amount(), TOLERANCE);
+        assertEquals(11.5f, damage.amount(), TOLERANCE);
     }
 
     @Test
@@ -31,7 +31,7 @@ class RighteousHammersFormulaTest {
         HammerBranchDamage damage = calculate(new CombatStats(2, 20, 10, 50, 0, false));
 
         assertEquals(HammerBranch.HOLY, damage.winner());
-        assertEquals(32f, damage.amount(), TOLERANCE);
+        assertEquals(50f, damage.amount(), TOLERANCE);
     }
 
     @Test
@@ -47,7 +47,7 @@ class RighteousHammersFormulaTest {
         float heavyArmor = calculate(new CombatStats(2, 20, 40, 50, 0, false)).holy();
         float lightArmor = calculate(new CombatStats(2, 20, 10, 50, 0, false)).holy();
 
-        assertEquals(6f, heavyArmor - lightArmor, TOLERANCE);
+        assertEquals(7.5f, heavyArmor - lightArmor, TOLERANCE);
     }
 
     @Test
@@ -90,7 +90,7 @@ class RighteousHammersFormulaTest {
         float withoutShield = calculate(new CombatStats(2, 400, 30, 0, 0, false)).tank();
         float withShield = calculate(new CombatStats(2, 400, 30, 0, 0, true)).tank();
 
-        assertEquals(withoutShield * 1.35f, withShield, TOLERANCE);
+        assertEquals(withoutShield * 1.25f, withShield, TOLERANCE);
     }
 
     @Test
